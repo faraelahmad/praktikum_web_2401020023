@@ -612,7 +612,13 @@ Route::delete('/inventaris/{id}', function ($id) {
 })->whereNumber('id')->name('inventaris.destroy');
 
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+    Route::get('/buku', [BukuController::class, 'index'])
+        ->name('buku.index');
+
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)
+            ->except(['index', 'show']);
+    });
 });
 
 Route::get('/login', [LoginController::class, 'show'])
